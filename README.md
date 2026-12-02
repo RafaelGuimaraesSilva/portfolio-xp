@@ -16,6 +16,8 @@ depender de scraping.
 - Bun
 - `@modelcontextprotocol/sdk` (transporte Streamable HTTP, modo stateless)
 
+O Next.js está configurado para avisar sobre atualizações de segurança.
+
 ## Rodando localmente
 
 ```bash
