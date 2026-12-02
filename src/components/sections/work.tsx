@@ -56,6 +56,30 @@ export function Work() {
               <span className="work-row__arrow" aria-hidden="true">
                 <ArrowUpRight size={18} />
               </span>
+
+              {project.diagram ? (
+                <span
+                  className="work-flow"
+                  role="img"
+                  aria-label={`Fluxo resumido: ${project.diagram.nodes
+                    .map((node) => `${node.label}, ${node.detail}`)
+                    .join("; ")}`}
+                >
+                  <span className="work-flow__caption">
+                    Fluxo resumido
+                  </span>
+                  <span className="work-flow__steps" aria-hidden="true">
+                    {project.diagram.nodes.map((node, nodeIndex) => (
+                      <span className="work-flow__step" key={node.label}>
+                        <span className="work-flow__index">
+                          {String(nodeIndex + 1).padStart(2, "0")}
+                        </span>
+                        <span>{node.label}</span>
+                      </span>
+                    ))}
+                  </span>
+                </span>
+              ) : null}
             </Link>
           ))}
         </div>
